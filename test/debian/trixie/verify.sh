@@ -141,4 +141,43 @@ git -C ~/git/github.com/nowak-reisen/x -c user.name=t -c user.email=t@example.co
   && git -C ~/git/github.com/nowak-reisen/x worktree add -q ../x-branch -b branch
 expect "worktree of an organisation repo: e-mail" "aishe.drechsler@speisehof.de" "$(git -C ~/git/github.com/nowak-reisen/x-branch config user.email)"
 
+echo "== tmuxify"
+
+check "tmuxify is stowed and executable" test -x "$HOME/bin/tmuxify"
+
+# Guards the directory argument: an existing directory starts a session even when
+# zoxide does not know it yet. tmux and pgrep are stubbed so no real server is
+# touched, and zoxide points at another directory, so a regression that delegates
+# to it shows up as the wrong path in the output.
+tmux_stub=$TEST_TMP/tmux-stub
+mkdir -p "$tmux_stub" "$TEST_TMP/projects/my.project" "$TEST_TMP/projects/from-zoxide" "$TEST_TMP/projects/smugproj"
+touch "$TEST_TMP/projects/smugproj/.smug.yml"
+cat > "$tmux_stub/tmux" <<'STUB'
+#!/bin/sh
+printf '%s\n' "$*"
+STUB
+cat > "$tmux_stub/pgrep" <<'STUB'
+#!/bin/sh
+exit 1
+STUB
+cat > "$tmux_stub/zoxide" <<STUB
+#!/bin/sh
+printf '%s\n' "$TEST_TMP/projects/from-zoxide"
+STUB
+cat > "$tmux_stub/smug" <<'STUB'
+#!/bin/sh
+printf '%s\n' "$*"
+STUB
+chmod +x "$tmux_stub/tmux" "$tmux_stub/pgrep" "$tmux_stub/zoxide" "$tmux_stub/smug"
+
+tmuxify() { (cd "$TEST_TMP" && TMUX='' PATH="$tmux_stub:$PATH" "$HOME/bin/tmuxify" "$@"); }
+
+# The relative argument also proves the path is resolved to an absolute one, which
+# tmux -c needs because it resolves relative paths against the server's cwd.
+expect "an existing directory wins over zoxide" \
+  "new-session -s my_project -c $TEST_TMP/projects/my.project" "$(tmuxify projects/my.project)"
+expect "a name zoxide knows still works" \
+  "new-session -s from-zoxide -c $TEST_TMP/projects/from-zoxide" "$(tmuxify from-zoxide)"
+expect "a directory with .smug.yml starts smug there" "start -f .smug.yml -a" "$(tmuxify projects/smugproj)"
+
 finish
