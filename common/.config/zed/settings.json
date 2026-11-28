@@ -9,6 +9,14 @@
 {
   "proxy": "",
   "context_servers": {
+    "atuin": {
+      "enabled": true,
+      "remote": false,
+      "command": "atuin",
+      "args": [
+        "mcp"
+      ]
+    },
     "mcp-server-github": {
       "enabled": true,
       "remote": false,
