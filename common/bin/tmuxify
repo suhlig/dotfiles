@@ -4,7 +4,14 @@
 
 # TODO Accept any number of projects and create a window for each
 if [[ $# -eq 1 ]]; then
-  selected=$(zoxide query "$1")
+  if [[ -d $1 ]]; then
+    # An existing directory wins over zoxide, which may not know it yet.
+    # Resolve it to an absolute path because tmux -c resolves relative paths
+    # against its server's cwd, not ours.
+    selected=$(cd "$1" && pwd)
+  else
+    selected=$(zoxide query "$1")
+  fi
 else
   selected=$(fd --glob '.git' --hidden ~/git ~/workspace --format '{//}' | sk)
 fi
