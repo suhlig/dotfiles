@@ -1,0 +1,61 @@
+#!/bin/sh
+# gh wrapper: run gh with the account the checkout belongs to.
+#
+# gh's API calls use the account marked active in its keyring and ignore git's
+# credential.username, which the org files in ~/.gitconfig.d/orgs set per
+# checkout. A private repository the active account cannot see then looks like it
+# does not exist. Setting GH_TOKEN to the token of the configured account makes gh
+# follow the checkout location the way git does.
+#
+# `gh auth ...` is left alone: login, logout, switch and status must keep working
+# on the keyring. So is anything outside a repository, where there is no location
+# to follow. If the configured account has no token (e.g. on the work machine,
+# which never has Aishe's or nerab's), gh runs as before.
+set -u
+
+# Find the gh this wrapper shadows. `command -v gh` would return the wrapper.
+real_gh() {
+  self=$(cd -- "$(dirname -- "$0")" && pwd -P)/$(basename -- "$0") || return 1
+  old_ifs=$IFS
+  IFS=:
+  for dir in $PATH; do
+    [ -n "$dir" ] || dir=.
+    candidate=$dir/gh
+    if [ -f "$candidate" ] && [ -x "$candidate" ] && [ ! "$candidate" -ef "$self" ]; then
+      printf '%s\n' "$candidate"
+      IFS=$old_ifs
+      return 0
+    fi
+  done
+  IFS=$old_ifs
+  return 1
+}
+
+gh_bin=$(real_gh) || {
+  echo "gh: cannot find the real gh; is it installed and in PATH?" >&2
+  exit 127
+}
+
+# An explicit token, host or `gh auth` subcommand wins; do not interfere.
+case ${1:-} in
+  auth) exec "$gh_bin" "$@" ;;
+esac
+if [ -n "${GH_TOKEN:-}" ] || [ -n "${GH_ENTERPRISE_TOKEN:-}" ] || [ -n "${GH_HOST:-}" ]; then
+  exec "$gh_bin" "$@"
+fi
+for arg in "$@"; do
+  case $arg in
+    --hostname | --host) exec "$gh_bin" "$@" ;;
+  esac
+done
+
+# Outside a repository there is no checkout location to follow.
+git rev-parse --git-dir >/dev/null 2>&1 || exec "$gh_bin" "$@"
+
+user=$(git config --get-urlmatch credential.username https://github.com 2>/dev/null) || user=
+[ -n "$user" ] || exec "$gh_bin" "$@"
+
+token=$("$gh_bin" auth token --hostname github.com --user "$user" 2>/dev/null) || token=
+[ -n "$token" ] || exec "$gh_bin" "$@"
+
+exec env GH_TOKEN="$token" "$gh_bin" "$@"

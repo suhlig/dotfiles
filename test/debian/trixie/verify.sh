@@ -93,6 +93,10 @@ case "$1 $2" in
     done
     [ "$host" = github.com ] || exit 1
     printf '%s-token\n' "$user" ;;
+  "auth status")
+    printf 'active account\n' ;;
+  *)
+    printf 'GH_TOKEN=%s\n' "${GH_TOKEN:-}" ;;
 esac
 STUB
 chmod +x "$stub/gh"
@@ -135,6 +139,35 @@ org_check ~/git/github.com/nerab/pairing "nerab@gmx.at" nerab true
 org_check ~/git/github.com/nowak-reisen/x "aishe.drechsler@speisehof.de" aidrechs false
 org_check ~/git/github.com/speisehof/x "aishe.drechsler@speisehof.de" aidrechs false
 org_check ~/git/github.com/suhlig/x "steffen@familie-uhlig.net" suhlig true
+
+echo "== gh account per directory"
+
+# Guards that gh itself, not only git, follows the checkout: its API calls use the
+# active keyring account and ignore credential.username, so ~/bin/gh sets GH_TOKEN
+# from the repository's configured account. The stub above answers `auth token` for
+# each logged-in user (nerab is active) and prints the token it was handed.
+check "the gh wrapper is stowed and executable" test -x "$HOME/bin/gh"
+
+gh_run() {
+  local dir=$1
+  shift
+  (cd "$dir" && PATH="$stub:$PATH" "$HOME/bin/gh" "$@")
+}
+
+expect "gh uses the org account in a speisehof checkout" "GH_TOKEN=aidrechs-token" \
+  "$(gh_run ~/git/github.com/speisehof/x pr list)"
+expect "gh uses the org account in a nowak-reisen checkout" "GH_TOKEN=aidrechs-token" \
+  "$(gh_run ~/git/github.com/nowak-reisen/x pr list)"
+expect "gh uses the org account in a nerab checkout" "GH_TOKEN=nerab-token" \
+  "$(gh_run ~/git/github.com/nerab/pairing pr list)"
+expect "gh uses the default account elsewhere" "GH_TOKEN=suhlig-token" \
+  "$(gh_run "$TEST_TMP/r-default" pr list)"
+expect "gh keeps its active account outside a repository" "GH_TOKEN=" \
+  "$(gh_run "$TEST_TMP" pr list)"
+expect "gh auth is passed through untouched" "active account" \
+  "$(gh_run ~/git/github.com/speisehof/x auth status)"
+expect "an explicit GH_TOKEN wins" "GH_TOKEN=given" \
+  "$(cd ~/git/github.com/speisehof/x && GH_TOKEN=given PATH="$stub:$PATH" "$HOME/bin/gh" pr list)"
 
 # A worktree of an organisation's repository lives next to it and must get the same identity.
 git -C ~/git/github.com/nowak-reisen/x -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m init \
