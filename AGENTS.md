@@ -38,6 +38,12 @@ Do not place these files under `~/git/github.com/<org>/`: Stow would then own a 
 
 `git-signers` lists every key whose signatures should verify, including the work key from `dotfiles-ibm`. `user.useConfigOnly` is deliberately not set: the base config has a default name and e-mail, so it would have no effect.
 
+## BenchUp CLI
+
+`common/.config/zed/settings.json` runs the BenchUp MCP context server as `benchup bridge`, which edits the project open in BenchUp rather than a file on disk. The `benchup` command does not ship with the app: it is built from a checkout of `zerobuck3d/benchup` at `~/git/github.com/zerobuck3d/benchup` with `cargo install --locked --path crates/benchup-cli`, which puts it in `~/.cargo/bin`. It does not update itself, so pull that checkout and run the same command again to upgrade. The settings name the binary by absolute path, so `~/.cargo/bin` does not have to be on the `PATH` that Zed inherits.
+
+The pairing token in `BENCHUP_AGENT_TOKEN` comes from BenchUp's Settings → Agent connection and stays a literal there because Zed does not expand variables in `context_servers`. That is acceptable: the bridge listens on `127.0.0.1` only and BenchUp connects out to it, so the token is of use only to programs already running on this machine, and Refresh token replaces it (the literal has to follow).
+
 ## Tests
 
 `test/run` builds `test/debian/trixie/Dockerfile.slim`, whose last step runs `test/debian/trixie/verify.sh` (helpers in `test/lib.sh`, which `dotfiles-ibm` sources as well, so keep their names stable). When you change ssh or git config, add or adjust a check there; checks that guard a past bug say so in a comment. The image runs as the unprivileged user `tester`, not root, so permission problems show up. Run `shellcheck -x -P SCRIPTDIR test/lib.sh test/debian/trixie/verify.sh test/run` before committing.

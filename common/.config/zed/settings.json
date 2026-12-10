@@ -37,7 +37,14 @@
     "moneypenny": {
       "command": "/Applications/Moneypenny.app/Contents/MacOS/moneypenny-mcp",
       "args": []
-    }
+    },
+    "benchup": {
+      "args": ["bridge"],
+      "command": "/Users/suhlig/.cargo/bin/benchup",
+      "env": {
+        "BENCHUP_AGENT_TOKEN": "5cf1bff4-2c9d-45ba-9bb5-13197caf9916",
+      },
+    },
   },
   "language_models": {
     "openai_compatible": {
