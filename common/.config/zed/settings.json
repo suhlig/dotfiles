@@ -615,6 +615,48 @@
             },
             {
               "pattern": "^echo\\s+ok(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\s+call(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\s+open(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\s+tools(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\s+render(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\s+new(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\s+scene(\\s|$)"
+            },
+            {
+              "pattern": "^md5\\b"
+            },
+            {
+              "pattern": "^python3\\s+tools/refresh_regalstollen\\.py(\\s|$)"
+            },
+            {
+              "pattern": "^sips\\b"
+            },
+            {
+              "pattern": "^which\\s+benchup(\\s|$)"
+            },
+            {
+              "pattern": "^benchup\\b"
+            },
+            {
+              "pattern": "^systemextensionsctl\\s+list(\\s|$)"
+            },
+            {
+              "pattern": "^kextstat\\b"
+            },
+            {
+              "pattern": "^launchctl\\s+list(\\s|$)"
             }
           ]
         }
