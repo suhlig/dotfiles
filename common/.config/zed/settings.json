@@ -9,6 +9,10 @@
 {
   "proxy": "",
   "context_servers": {
+    "home-assistant": {
+      "enabled": true,
+      "url": "https://ha.tailnet-204f.ts.net/api/webhook/mcp_ce1752419343d3ac08db5618c6527663"
+    },
     "atuin": {
       "enabled": true,
       "remote": false,
