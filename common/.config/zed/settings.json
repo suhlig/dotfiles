@@ -661,6 +661,57 @@
             },
             {
               "pattern": "^launchctl\\s+list(\\s|$)"
+            },
+            {
+              "pattern": "^python3\\s+tools/build_model\\.py(\\s|$)"
+            },
+            {
+              "pattern": "^cp\\s+hackbrettstaender\\.bup(\\s|$)"
+            },
+            {
+              "pattern": "^cp\\s+/tmp/hb2\\.bup(\\s|$)"
+            },
+            {
+              "pattern": "^set\\b"
+            },
+            {
+              "pattern": "^python3\\s+tools/add_dominoes\\.py(\\s|$)"
+            },
+            {
+              "pattern": "^lpstat\\b"
+            },
+            {
+              "pattern": "^lpoptions\\b"
+            },
+            {
+              "pattern": "^ifconfig\\s+en0(\\s|$)"
+            },
+            {
+              "pattern": "^netstat\\b"
+            },
+            {
+              "pattern": "^traceroute\\b"
+            },
+            {
+              "pattern": "^echo\\s+===GW(\\s|$)"
+            },
+            {
+              "pattern": "^echo\\s+===OTHERPI(\\s|$)"
+            },
+            {
+              "pattern": "^printenv\\s+ANSIBLE_VAULT_PASSWORD_FILE(\\s|$)"
+            },
+            {
+              "pattern": "^cupsctl\\b"
+            },
+            {
+              "pattern": "^cat\\s+/private/etc/cups/printers\\.conf(\\s|$)"
+            },
+            {
+              "pattern": "^ippfind\\b"
+            },
+            {
+              "pattern": "^lpq\\b"
             }
           ]
         }
