@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.ibm.de.suhlig.ai-inbox-backup</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>/Users/suhlig/.cargo/bin/ai-inbox</string>
+      <string>backup</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+      <key>Weekday</key>
+      <integer>0</integer>
+      <key>Hour</key>
+      <integer>18</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardErrorPath</key>
+    <string>/Users/suhlig/Library/Logs/ai-inbox-backup.err</string>
+    <key>StandardOutPath</key>
+    <string>/Users/suhlig/Library/Logs/ai-inbox-backup.out</string>
+  </dict>
+</plist>
