@@ -13,6 +13,10 @@
       "enabled": true,
       "url": "https://ha.tailnet-204f.ts.net/api/webhook/mcp_ce1752419343d3ac08db5618c6527663"
     },
+    "streamdeck": {
+      "enabled": true,
+      "url": "http://127.0.0.1:29001/mcp"
+    },
     "atuin": {
       "enabled": true,
       "remote": false,
