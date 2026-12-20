@@ -189,9 +189,6 @@
               "pattern": "^printf\\b"
             },
             {
-              "pattern": "^env\\b"
-            },
-            {
               "pattern": "^export\\b"
             },
             {
@@ -207,13 +204,13 @@
               "pattern": "^sleep\\s+\\d+(\\s|$)"
             },
             {
-              "pattern": "^[A-Za-z_][A-Za-z0-9_]*=\\S+(\\s+[A-Za-z_][A-Za-z0-9_]*=\\S+)*\\s+(go|git|cargo|sqlx|ansible|sort)\\b"
+              "pattern": "^wait\\b"
+            },
+            {
+              "pattern": "^set\\b"
             },
             {
               "pattern": "^ls\\b"
-            },
-            {
-              "pattern": "^find\\b"
             },
             {
               "pattern": "^grep\\b"
@@ -234,9 +231,6 @@
               "pattern": "^wc\\b"
             },
             {
-              "pattern": "^sort\\b"
-            },
-            {
               "pattern": "^uniq\\b"
             },
             {
@@ -244,6 +238,9 @@
             },
             {
               "pattern": "^cut\\b"
+            },
+            {
+              "pattern": "^tr\\b"
             },
             {
               "pattern": "^diff\\b"
@@ -261,178 +258,19 @@
               "pattern": "^base64\\b"
             },
             {
-              "pattern": "^sed\\b"
-            },
-            {
-              "pattern": "^awk\\b"
-            },
-            {
-              "pattern": "^perl\\b"
-            },
-            {
               "pattern": "^jq\\b"
             },
             {
               "pattern": "^mlr\\b"
             },
             {
-              "pattern": "^mkdir\\b"
+              "pattern": "^sort\\b"
             },
             {
-              "pattern": "^touch\\b"
+              "pattern": "^stat\\b"
             },
             {
-              "pattern": "^cp\\b"
-            },
-            {
-              "pattern": "^mv\\b"
-            },
-            {
-              "pattern": "^rm\\b"
-            },
-            {
-              "pattern": "^chmod\\s+\\+x"
-            },
-            {
-              "pattern": "^unzip\\b"
-            },
-            {
-              "pattern": "^tar\\b"
-            },
-            {
-              "pattern": "^tee\\b"
-            },
-            {
-              "pattern": "^xargs\\b"
-            },
-            {
-              "pattern": "^go\\b"
-            },
-            {
-              "pattern": "^gofmt\\b"
-            },
-            {
-              "pattern": "^goreleaser\\b"
-            },
-            {
-              "pattern": "^golangci-lint\\b"
-            },
-            {
-              "pattern": "^git-cliff\\b"
-            },
-            {
-              "pattern": "^cargo\\b"
-            },
-            {
-              "pattern": "^sqlx\\b"
-            },
-            {
-              "pattern": "^psql\\b"
-            },
-            {
-              "pattern": "^pg_isready\\b"
-            },
-            {
-              "pattern": "^dropdb\\b"
-            },
-            {
-              "pattern": "^sqlite3\\b"
-            },
-            {
-              "pattern": "^git\\b"
-            },
-            {
-              "pattern": "^gh\\b"
-            },
-            {
-              "pattern": "^zola\\b"
-            },
-            {
-              "pattern": "^typst\\b"
-            },
-            {
-              "pattern": "^deno\\s+(lint|fmt)"
-            },
-            {
-              "pattern": "^rsvg-convert\\b"
-            },
-            {
-              "pattern": "^magick\\b"
-            },
-            {
-              "pattern": "^pdftoppm\\b"
-            },
-            {
-              "pattern": "^pdftotext\\b"
-            },
-            {
-              "pattern": "^pdfinfo\\b"
-            },
-            {
-              "pattern": "^ffmpeg\\b"
-            },
-            {
-              "pattern": "^ffprobe\\b"
-            },
-            {
-              "pattern": "^ffplay\\b"
-            },
-            {
-              "pattern": "^ruby\\b"
-            },
-            {
-              "pattern": "^make\\b"
-            },
-            {
-              "pattern": "^pre-commit\\s+run\\b"
-            },
-            {
-              "pattern": "^sh\\s+\\S+\\.sh(\\s|$)"
-            },
-            {
-              "pattern": "^bash\\s+\\S+\\.sh(\\s|$)"
-            },
-            {
-              "pattern": "^nohup\\b"
-            },
-            {
-              "pattern": "^timeout\\b"
-            },
-            {
-              "pattern": "^docker\\s+(compose|build|buildx|run|pull|push|manifest|ps|logs|exec|inspect|images)"
-            },
-            {
-              "pattern": "^ansible\\b"
-            },
-            {
-              "pattern": "^ssh\\b"
-            },
-            {
-              "pattern": "^scp\\b"
-            },
-            {
-              "pattern": "^nc\\b"
-            },
-            {
-              "pattern": "^dig\\b"
-            },
-            {
-              "pattern": "^curl\\b"
-            },
-            {
-              "pattern": "^mosquitto_pub\\b"
-            },
-            {
-              "pattern": "^mosquitto_sub\\b"
-            },
-            {
-              "pattern": "^tailscale\\b"
-            },
-            {
-              "pattern": "^esphome\\b"
-            },
-            {
-              "pattern": "^fly\\b"
+              "pattern": "^du\\b"
             },
             {
               "pattern": "^ps\\b"
@@ -441,52 +279,130 @@
               "pattern": "^pgrep\\b"
             },
             {
-              "pattern": "^pkill\\b"
-            },
-            {
-              "pattern": "^kill\\b"
-            },
-            {
               "pattern": "^lsof\\b"
             },
             {
               "pattern": "^uptime\\b"
             },
             {
-              "pattern": "^log\\s+show\\b"
-            },
-            {
               "pattern": "^vmmap\\b"
             },
             {
-              "pattern": "^osascript\\b"
+              "pattern": "^kextstat\\b"
             },
             {
-              "pattern": "^python3\\b"
+              "pattern": "^systemextensionsctl\\s+list(\\s|$)"
             },
             {
-              "pattern": "^pip3\\s+(install|show|list)"
+              "pattern": "^launchctl\\s+list(\\s|$)"
             },
             {
-              "pattern": "^pipx\\s+(install|list)"
+              "pattern": "^tmux\\s+list-panes(\\s|$)"
             },
             {
-              "pattern": "^brew\\s+(list|install|info)"
+              "pattern": "^log\\s+show\\b"
+            },
+            {
+              "pattern": "^shellcheck\\b"
             },
             {
               "pattern": "^pkg-config\\b"
             },
             {
-              "pattern": "^wtg\\b"
+              "pattern": "^pg_isready\\b"
             },
             {
-              "pattern": "^moli\\b"
+              "pattern": "^md5\\b"
+            },
+            {
+              "pattern": "^nm\\b"
+            },
+            {
+              "pattern": "^col\\b"
+            },
+            {
+              "pattern": "^mdfind\\b"
+            },
+            {
+              "pattern": "^printenv\\s+ANSIBLE_VAULT_PASSWORD_FILE(\\s|$)"
+            },
+            {
+              "pattern": "^sdef\\s+/System/Applications/Reminders\\.app(\\s|$)"
+            },
+            {
+              "pattern": "^pdf(info|fonts)\\b"
+            },
+            {
+              "pattern": "^pdftotext\\b"
+            },
+            {
+              "pattern": "^pdftoppm\\b"
+            },
+            {
+              "pattern": "^pdfimages\\b"
+            },
+            {
+              "pattern": "^ffprobe\\b"
+            },
+            {
+              "pattern": "^ffmpeg\\b"
+            },
+            {
+              "pattern": "^ffplay\\b"
+            },
+            {
+              "pattern": "^magick\\b"
+            },
+            {
+              "pattern": "^rsvg-convert\\b"
+            },
+            {
+              "pattern": "^xmllint\\b"
+            },
+            {
+              "pattern": "^gofmt\\b"
+            },
+            {
+              "pattern": "^golangci-lint\\b"
+            },
+            {
+              "pattern": "^git-cliff\\b"
+            },
+            {
+              "pattern": "^zola\\b"
+            },
+            {
+              "pattern": "^deno\\s+lint(\\s|$)"
+            },
+            {
+              "pattern": "^esp-generate\\b"
             },
             {
               "pattern": "^openspec\\b"
             },
             {
-              "pattern": "^nmap\\b"
+              "pattern": "^wtg\\b"
+            },
+            {
+              "pattern": "^mkdir\\b"
+            },
+            {
+              "pattern": "^touch\\b"
+            },
+            {
+              "pattern": "^chmod\\s+\\+x(\\s|$)"
+            },
+            {
+              "pattern": "^ping6?\\b"
+            },
+            {
+              "pattern": "^traceroute\\b"
+            },
+            {
+              "pattern": "^netstat\\b"
+            },
+            {
+              "pattern": "^dig\\b"
             },
             {
               "pattern": "^arp\\b"
@@ -495,10 +411,52 @@
               "pattern": "^dns-sd\\b"
             },
             {
-              "pattern": "^speedport\\b"
+              "pattern": "^ippfind\\b"
             },
             {
-              "pattern": "^mosquitto_rr\\b"
+              "pattern": "^lpstat\\b"
+            },
+            {
+              "pattern": "^lpq\\b"
+            },
+            {
+              "pattern": "^ipconfig\\s+getifaddr(\\s|$)"
+            },
+            {
+              "pattern": "^system_profiler\\s+SPThunderboltDataType(\\s|$)"
+            },
+            {
+              "pattern": "^networksetup\\s+-(get|list)\\w*(\\s|$)"
+            },
+            {
+              "pattern": "^ifconfig(\\s+[A-Za-z0-9_.-]+)?$"
+            },
+            {
+              "pattern": "^route\\s+(-n\\s+)?get(\\s|$)"
+            },
+            {
+              "pattern": "^scutil\\s+(--(dns|proxy|nwi|get|nc\\s+list)|-r)(\\s|$)"
+            },
+            {
+              "pattern": "^plutil\\s+-(p|lint)(\\s|$)"
+            },
+            {
+              "pattern": "^sips\\s+(-g|--getProperty|--verify)(\\s|$)"
+            },
+            {
+              "pattern": "^qpdf\\s+--(check|show-\\S+|json)(\\s|$)"
+            },
+            {
+              "pattern": "^cupsctl(\\s+--help)?$"
+            },
+            {
+              "pattern": "^lpoptions(\\s+-l)?$"
+            },
+            {
+              "pattern": "^benchup\\s+(call|open|tools|render|new|scene)(\\s|$)"
+            },
+            {
+              "pattern": "^ai-inbox\\s+(doctor|review|reconcile|backup)(\\s|$)"
             },
             {
               "pattern": "^moli\\s+fetch(\\s|$)"
@@ -507,223 +465,66 @@
               "pattern": "^typst\\s+compile(\\s|$)"
             },
             {
-              "pattern": "^pdfinfo\\s+Madrid(\\s|$)"
+              "pattern": "^python3\\s+(_t\\.py|tools/refresh_regalstollen\\.py|tools/build_model\\.py|tools/add_dominoes\\.py)(\\s|$)"
             },
             {
-              "pattern": "^grep\\s+Pages(\\s|$)"
-            },
-            {
-              "pattern": "^ls\\s+\\.preview(\\s|$)"
-            },
-            {
-              "pattern": "^grep\\s+de(\\s|$)"
-            },
-            {
-              "pattern": "^tr\\s+n(\\s|$)"
-            },
-            {
-              "pattern": "^python3\\s+_t\\.py(\\s|$)"
-            },
-            {
-              "pattern": "^cat\\s+_out\\.txt(\\s|$)"
-            },
-            {
-              "pattern": "^wait\\b"
-            },
-            {
-              "pattern": "^echo\\s+DONE(\\s|$)"
-            },
-            {
-              "pattern": "^du\\b"
-            },
-            {
-              "pattern": "^ping\\b"
-            },
-            {
-              "pattern": "^ifconfig\\s+awdl0(\\s|$)"
-            },
-            {
-              "pattern": "^ipconfig\\s+getifaddr(\\s|$)"
-            },
-            {
-              "pattern": "^shellcheck\\b"
-            },
-            {
-              "pattern": "^echo\\s+BASH_SC_DONE(\\s|$)"
-            },
-            {
-              "pattern": "^echo\\s+SH_SC_DONE(\\s|$)"
-            },
-            {
-              "pattern": "^pdfinfo\\s+/tmp/phone-test\\.pdf(\\s|$)"
-            },
-            {
-              "pattern": "^printf\\s+Phone(\\s|$)"
-            },
-            {
-              "pattern": "^pdftotext\\s+/tmp/input-test\\.pdf(\\s|$)"
-            },
-            {
-              "pattern": "^esp-generate\\b"
-            },
-            {
-              "pattern": "^espflash\\s+flash(\\s|$)"
-            },
-            {
-              "pattern": "^espflash\\s+monitor(\\s|$)"
-            },
-            {
-              "pattern": "^echo\\s+pages:(\\s|$)"
-            },
-            {
-              "pattern": "^echo\\s+images:(\\s|$)"
-            },
-            {
-              "pattern": "^pdfimages\\b"
-            },
-            {
-              "pattern": "^echo\\s+jpeg:(\\s|$)"
-            },
-            {
-              "pattern": "^file\\s+map-madrid\\.jpg(\\s|$)"
-            },
-            {
-              "pattern": "^espflash\\s+save-image(\\s|$)"
-            },
-            {
-              "pattern": "^tr\\b"
-            },
-            {
-              "pattern": "^command\\b"
+              "pattern": "^cp\\s+(hackbrettstaender\\.bup|/tmp/hb2\\.bup)(\\s|$)"
             },
             {
               "pattern": "^ssh\\s+soda(\\s|$)"
             },
             {
-              "pattern": "^tmux\\s+list-panes(\\s|$)"
+              "pattern": "^espflash\\s+(monitor|save-image)(\\s|$)"
             },
             {
-              "pattern": "^sk\\b"
+              "pattern": "^tailscale\\s+(status|ip|ping|netcheck|version|whois)(\\s|$)"
             },
             {
-              "pattern": "^echo\\s+===(\\s|$)"
+              "pattern": "^esphome\\s+(config|version)(\\s|$)"
             },
             {
-              "pattern": "^man\\s+sk(\\s|$)"
+              "pattern": "^mosquitto_sub\\b"
             },
             {
-              "pattern": "^col\\b"
+              "pattern": "^docker\\s+(ps|logs|inspect|images|manifest\\s+inspect)(\\s|$)"
             },
             {
-              "pattern": "^bash\\b"
+              "pattern": "^docker\\s+compose\\s+(ps|logs)(\\s|$)"
             },
             {
-              "pattern": "^zsh\\b"
+              "pattern": "^hcloud\\s+(server|volume|server-type)\\s+(list|describe)(\\s|$)"
             },
             {
-              "pattern": "^echo\\s+syntax(\\s|$)"
+              "pattern": "^gh\\s+(pr|issue|run|release|repo)\\s+(view|list|status|checks)(\\s|$)"
             },
             {
-              "pattern": "^nm\\b"
+              "pattern": "^npm\\s+view(\\s|$)"
             },
             {
-              "pattern": "^xmllint\\b"
+              "pattern": "^pip3\\s+(show|list)(\\s|$)"
             },
             {
-              "pattern": "^echo\\s+ok(\\s|$)"
+              "pattern": "^pipx\\s+list(\\s|$)"
             },
             {
-              "pattern": "^benchup\\s+call(\\s|$)"
+              "pattern": "^brew\\s+(list|info)(\\s|$)"
             },
             {
-              "pattern": "^benchup\\s+open(\\s|$)"
+              "pattern": "^git\\s+(status|diff|log|show|rev-parse|ls-files|blame|grep|shortlog|describe)(\\s|$)"
             },
             {
-              "pattern": "^benchup\\s+tools(\\s|$)"
+              "pattern": "^git\\s+(add|commit|restore|switch|checkout|merge|rebase|cherry-pick|apply|stash)(\\s|$)"
             },
             {
-              "pattern": "^benchup\\s+render(\\s|$)"
+              "pattern": "^go\\s+(build|test|vet|fmt|list|doc|version|env)(\\s|$)"
             },
             {
-              "pattern": "^benchup\\s+new(\\s|$)"
-            },
+              "pattern": "^cargo\\s+(build|test|check|clippy|fmt|doc|metadata|tree)(\\s|$)"
+            }
+          ],
+          "always_confirm": [
             {
-              "pattern": "^benchup\\s+scene(\\s|$)"
-            },
-            {
-              "pattern": "^md5\\b"
-            },
-            {
-              "pattern": "^python3\\s+tools/refresh_regalstollen\\.py(\\s|$)"
-            },
-            {
-              "pattern": "^sips\\b"
-            },
-            {
-              "pattern": "^which\\s+benchup(\\s|$)"
-            },
-            {
-              "pattern": "^benchup\\b"
-            },
-            {
-              "pattern": "^systemextensionsctl\\s+list(\\s|$)"
-            },
-            {
-              "pattern": "^kextstat\\b"
-            },
-            {
-              "pattern": "^launchctl\\s+list(\\s|$)"
-            },
-            {
-              "pattern": "^python3\\s+tools/build_model\\.py(\\s|$)"
-            },
-            {
-              "pattern": "^cp\\s+hackbrettstaender\\.bup(\\s|$)"
-            },
-            {
-              "pattern": "^cp\\s+/tmp/hb2\\.bup(\\s|$)"
-            },
-            {
-              "pattern": "^set\\b"
-            },
-            {
-              "pattern": "^python3\\s+tools/add_dominoes\\.py(\\s|$)"
-            },
-            {
-              "pattern": "^lpstat\\b"
-            },
-            {
-              "pattern": "^lpoptions\\b"
-            },
-            {
-              "pattern": "^ifconfig\\s+en0(\\s|$)"
-            },
-            {
-              "pattern": "^netstat\\b"
-            },
-            {
-              "pattern": "^traceroute\\b"
-            },
-            {
-              "pattern": "^echo\\s+===GW(\\s|$)"
-            },
-            {
-              "pattern": "^echo\\s+===OTHERPI(\\s|$)"
-            },
-            {
-              "pattern": "^printenv\\s+ANSIBLE_VAULT_PASSWORD_FILE(\\s|$)"
-            },
-            {
-              "pattern": "^cupsctl\\b"
-            },
-            {
-              "pattern": "^cat\\s+/private/etc/cups/printers\\.conf(\\s|$)"
-            },
-            {
-              "pattern": "^ippfind\\b"
-            },
-            {
-              "pattern": "^lpq\\b"
+              "pattern": "^sort\\b.*\\s-o(\\s|$)"
             }
           ]
         }
