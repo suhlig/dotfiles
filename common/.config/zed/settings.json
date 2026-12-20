@@ -35,7 +35,7 @@
       "args": ["freecad-mcp"]
     },
     "Lunacy": {
-      "enabled": true,
+      "enabled": false,
       "remote": false,
       "command": "/Applications/Lunacy.app/Contents/MacOS/Lunacy",
       "args": [
@@ -52,6 +52,14 @@
       "env": {
         "BENCHUP_AGENT_TOKEN": "5cf1bff4-2c9d-45ba-9bb5-13197caf9916",
       },
+    },
+    "tailscale": {
+      "enabled": true,
+      "args": [],
+      "command": "/Users/suhlig/.local/bin/tailscale-mcp-with-env",
+      "env": {
+        "TAILSCALE_MCP_ALLOW_WRITE": "true"
+      }
     },
   },
   "language_models": {
