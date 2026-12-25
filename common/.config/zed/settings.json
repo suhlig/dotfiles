@@ -43,8 +43,16 @@
       ]
     },
     "moneypenny": {
+      "enabled": false,
       "command": "/Applications/Moneypenny.app/Contents/MacOS/moneypenny-mcp",
       "args": []
+    },
+    "moneymoney": {
+      "enabled": true,
+      "command": "/Applications/MoneyMoney.app/Contents/MacOS/MoneyMoney",
+      "args": [
+        "--mcp"
+      ]
     },
     "benchup": {
       "args": ["bridge"],
