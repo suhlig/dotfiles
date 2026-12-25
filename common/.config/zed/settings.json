@@ -169,7 +169,6 @@
     },
     "enable_feedback": false,
     "sandbox_permissions": {
-      "allow_unsandboxed": true,
       "network_hosts": [
         "pkg.go.dev",
         "github.com"
@@ -178,8 +177,17 @@
     "tool_permissions": {
       "default": "allow",
       "tools": {
+        "delete_path": {
+          "default": "confirm"
+        },
+        "edit_file": {
+          "default": "confirm"
+        },
+        "write_file": {
+          "default": "confirm"
+        },
         "terminal": {
-          "default": "confirm",
+          "default": "allow",
           "always_allow": [
             {
               "pattern": "^cd\\b"
@@ -528,11 +536,158 @@
             },
             {
               "pattern": "^cargo\\s+(build|test|check|clippy|fmt|doc|metadata|tree)(\\s|$)"
+            },
+            {
+              "pattern": "^atuin\\s+pty-proxy(\\s|$)"
+            },
+            {
+              "pattern": "^go\\s+test(\\s|$)"
+            },
+            {
+              "pattern": "^git\\b"
+            },
+            {
+              "pattern": "^sed\\b"
+            },
+            {
+              "pattern": "^ansible-vault\\s+view(\\s|$)"
+            },
+            {
+              "pattern": "^git\\s+add(\\s|$)"
+            },
+            {
+              "pattern": "^ANSIBLE_VAULT_PASSWORD_FILE=/Users/suhlig/\\.ansible-vault-password\\s+ansible\\s+opus(\\s|$)"
+            },
+            {
+              "pattern": "^ANSIBLE_VAULT_PASSWORD_FILE=/Users/suhlig/\\.ansible-vault-password\\s+ansible\\s+pi5(\\s|$)"
+            },
+            {
+              "pattern": "^npm\\s+install(\\s|$)"
+            },
+            {
+              "pattern": "^npm\\s+test(\\s|$)"
+            },
+            {
+              "pattern": "^npm\\s+run(\\s|$)"
+            },
+            {
+              "pattern": "^wtg\\s+status(\\s|$)"
+            },
+            {
+              "pattern": "^GIT_EDITOR=true\\s+git\\s+commit(\\s|$)"
+            },
+            {
+              "pattern": "^gh\\s+run(\\s|$)"
+            },
+            {
+              "pattern": "^ssh\\b"
+            },
+            {
+              "pattern": "^ANSIBLE_VAULT_PASSWORD_FILE=/Users/suhlig/\\.ansible-vault-password\\s+ansible-playbook(\\s|$)"
+            },
+            {
+              "pattern": "^python3\\b"
+            },
+            {
+              "pattern": "^fly\\s+watch(\\s|$)"
+            },
+            {
+              "pattern": "^fly\\b"
+            },
+            {
+              "pattern": "^find\\s+github\\.com/uhlig-it(\\s|$)"
+            },
+            {
+              "pattern": "^find\\s+/Users/suhlig/git/github\\.com(\\s|$)"
+            },
+            {
+              "pattern": "^gh\\s+api(\\s|$)"
+            },
+            {
+              "pattern": "^find\\s+\\.\\.(\\s|$)"
+            },
+            {
+              "pattern": "^git\\s+fetch(\\s|$)"
+            },
+            {
+              "pattern": "^git\\s+log(\\s|$)"
+            },
+            {
+              "pattern": "^find\\s+\\.github(\\s|$)"
+            },
+            {
+              "pattern": "^gh\\s+search(\\s|$)"
+            },
+            {
+              "pattern": "^find\\s+ci(\\s|$)"
+            },
+            {
+              "pattern": "^ansible-playbook\\s+playbooks/fleet/tailscale_policy\\.yml(\\s|$)"
+            },
+            {
+              "pattern": "^find\\s+github\\.com(\\s|$)"
+            },
+            {
+              "pattern": "^cd\\s+/tmp(\\s|$)"
+            },
+            {
+              "pattern": "^rm\\b"
+            },
+            {
+              "pattern": "^ansible-galaxy\\s+role(\\s|$)"
+            },
+            {
+              "pattern": "^echo\\s+===(\\s|$)"
             }
           ],
           "always_confirm": [
             {
               "pattern": "^sort\\b.*\\s-o(\\s|$)"
+            },
+            {
+              "pattern": "^(rm|rmdir|unlink|shred|truncate|dd)\\b"
+            },
+            {
+              "pattern": "^find\\b.*\\s(-delete|-exec|-execdir)\\b"
+            },
+            {
+              "pattern": "^sed\\b.*\\s-i(\\s|$)"
+            },
+            {
+              "pattern": "^rsync\\b.*--delete"
+            },
+            {
+              "pattern": "^(sudo|doas|su)\\b"
+            },
+            {
+              "pattern": "^(ssh|scp|sftp|mosh)\\b"
+            },
+            {
+              "pattern": "^ansible(-playbook|-galaxy)?\\b"
+            },
+            {
+              "pattern": "^git\\b.*\\s(reset\\s+--hard|clean\\b|checkout\\s+--\\s|checkout\\s+\\.|restore\\b|rebase\\b|push\\b|filter-(branch|repo)\\b|stash\\s+(drop|clear)\\b|branch\\s+-D\\b|tag\\s+-d\\b|worktree\\s+remove\\b)"
+            },
+            {
+              "pattern": "^(docker|podman)\\b.*\\s(rm|rmi|prune|kill)\\b"
+            },
+            {
+              "pattern": "^(fly|hcloud|terraform|tofu|kubectl)\\b.*\\s(destroy|delete|rm|apply)\\b"
+            },
+            {
+              "pattern": "^gh\\b.*(\\bapi\\b.*(-X|--method)\\s*(POST|PUT|PATCH|DELETE)|\\brepo\\s+delete\\b|\\brelease\\s+delete\\b)"
+            },
+            {
+              "pattern": "^tailscale\\b\\s+(down|up|set|logout)\\b"
+            },
+            {
+              "pattern": "^(sh|bash|zsh|fish|dash|ksh|eval|xargs)\\b"
+            },
+            {
+              "pattern": "^(python3?|node|deno|ruby|perl|php)\\b.*\\s-(c|e)(\\s|$)"
+            },
+            {
+              "pattern": "^python3?\\s+-(\\s|$)"
             }
           ]
         }
