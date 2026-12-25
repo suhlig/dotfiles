@@ -27,7 +27,10 @@ expect "ssh -G prints no warnings" "" "$(ssh_warnings shop)"
 # Guards the host order in ~/.ssh/config: the short name and the FQDN must resolve alike.
 expect "shop and its FQDN use the same user" "suhlig" "$(ssh_g shop user)"
 expect "shop and its FQDN use the same user (FQDN)" "suhlig" "$(ssh_g shop.tailnet-204f.ts.net user)"
-expect "other tailnet hosts get root" "root" "$(ssh_g foo.tailnet-204f.ts.net user)"
+for host in neon neon.tailnet-204f.ts.net speisehof.de www.speisehof.de nowak-reisen.de; do
+  expect "$host uses aishe" "aishe" "$(ssh_g "$host" user)"
+done
+expect "other tailnet hosts use suhlig" "suhlig" "$(ssh_g foo.tailnet-204f.ts.net user)"
 
 # Git does not use ssh for GitHub, so ~/.ssh/config has nothing to say about it.
 expect "no ssh block for github.com" "" "$(ssh_g github.com identityfile | grep identities/)"
