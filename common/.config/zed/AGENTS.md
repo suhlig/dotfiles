@@ -21,3 +21,12 @@ When editing Markdown files (`.md`, `.markdown`), never hard-wrap prose:
 - Never delete or move an AI Inbox event by hand without recording the decision in the sync point first.
 - Keep titles free of IBANs, account numbers, and amounts. Ask before creating more than 3 events in one run.
 - Do not configure Home Assistant credentials for ai-inbox unless the owner asks; if Home Assistant data is needed, use the Home Assistant MCP server instead.
+
+# Hardware and device verification
+
+- Before touching hardware, state the single observable success criterion and the stop point; stop when it is met.
+- Run the shortest end-to-end path first (power/LED/console, direct interface, real service). Prefer direct observation by the user for intermediate checks; use camera or video only when recorded evidence is required.
+- Announce every camera capture, serial write, flash, or other physical action in one short line before running it. If the user must position, hold, or watch something, wait for an explicit ready confirmation.
+- While the user is handling hardware, keep each message to one instruction or question. No plans, histories, or walls of text.
+- Never run extra experiments or diagnostics without approval. If an anomaly appears, label it in-path or harness-only; park harness-only findings in one sentence and ask before investigating.
+- Test one layer per check; after two attempts on a non-blocking anomaly, stop and report.
