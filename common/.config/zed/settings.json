@@ -217,6 +217,7 @@
     },
     "enable_feedback": false,
     "sandbox_permissions": {
+      "allow_unsandboxed": true,
       "network_hosts": [
         "pkg.go.dev",
         "github.com"
@@ -777,6 +778,12 @@
       {
         "provider": "opencode",
         "model": "go/minimax-m3.1-flash-free",
+        "enable_thinking": true,
+        "effort": "high"
+      },
+      {
+        "provider": "Hetzner Inference",
+        "model": "zai-org/GLM-5.3-Flash",
         "enable_thinking": true,
         "effort": "high"
       }
