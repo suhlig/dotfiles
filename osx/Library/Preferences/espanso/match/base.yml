@@ -127,3 +127,6 @@ matches:
       skip-unit-tests
       skip-openapi-validation
       skip-integration-tests
+  - trigger: handoff#
+    replace: |
+      Create a new wtg workspace with the required repos and place a HANDOVER.MD in the root of that workspace. I'll take it from there with a new agent.
