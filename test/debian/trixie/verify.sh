@@ -198,7 +198,10 @@ exit 1
 STUB
 cat > "$tmux_stub/zoxide" <<STUB
 #!/bin/sh
-printf '%s\n' "$TEST_TMP/projects/from-zoxide"
+case "\$1" in
+  query) printf '%s\n' "$TEST_TMP/projects/from-zoxide" ;;
+  add) printf '%s\n' "\$*" >> "$TEST_TMP/zoxide-add.log" ;;
+esac
 STUB
 cat > "$tmux_stub/smug" <<'STUB'
 #!/bin/sh
@@ -212,8 +215,15 @@ tmuxify() { (cd "$TEST_TMP" && TMUX='' PATH="$tmux_stub:$PATH" "$HOME/bin/tmuxif
 # tmux -c needs because it resolves relative paths against the server's cwd.
 expect "an existing directory wins over zoxide" \
   "new-session -s my_project -c $TEST_TMP/projects/my.project" "$(tmuxify projects/my.project)"
+# A jump via tmuxify must register the target in zoxide, which would otherwise
+# only see directories this shell cd's into (zoxide's chpwd hook).
+expect "the selected directory is added to zoxide" \
+  "add -- $TEST_TMP/projects/my.project" "$(cat "$TEST_TMP/zoxide-add.log" 2>/dev/null)"
+rm -f "$TEST_TMP/zoxide-add.log"
 expect "a name zoxide knows still works" \
   "new-session -s from-zoxide -c $TEST_TMP/projects/from-zoxide" "$(tmuxify from-zoxide)"
+expect "a name zoxide knows still gets added" \
+  "add -- $TEST_TMP/projects/from-zoxide" "$(cat "$TEST_TMP/zoxide-add.log" 2>/dev/null)"
 expect "a directory with .smug.yml starts smug there" "start -f .smug.yml -a" "$(tmuxify projects/smugproj)"
 
 finish

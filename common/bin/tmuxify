@@ -24,7 +24,13 @@ if [ "$selected" = . ]; then
   selected="$PWD"
 fi
 
-if [ -r "$selected"/.smug.yml ]; then
+# Record the jump in zoxide: tmuxify starts a tmux session at the directory
+# instead of changing this shell's directory, so zoxide's chpwd hook never runs.
+if type zoxide > /dev/null 2>&1; then
+  zoxide add -- "$selected"
+fi
+
+if [[ -r "$selected"/.smug.yml ]]; then
   cd "$selected" || exit 1
   # -f is required: flags given before the project argument are parsed as the
   # project name, so "smug start -a" would look for a project called "-a".
