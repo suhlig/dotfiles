@@ -20,7 +20,7 @@ The first thing `~/.ssh/config` does is `Include ~/.ssh/config.work`, an optiona
 
 GitHub is reached over https only, and `gh` is the only source of credentials. Do not add `core.sshCommand`, `url.*.insteadOf` rewrites to ssh, or another credential store.
 
-* `common/.gitconfig` rewrites `git@github.com:` and `ssh://git@github.com/` (and the gist hosts) to https, so old clones and tools with ssh URLs keep working.
+* `common/.gitconfig.d/00-default.conf` rewrites `git@github.com:` and `ssh://git@github.com/` (and the gist hosts) to https, so old clones and tools with ssh URLs keep working.
 * It resets `credential.helper` with an empty value first, because the system gitconfig (Homebrew) sets `osxkeychain`, which would otherwise run before `gh` and could hand out another account's token. Then `credential."https://github.com".helper` is `!gh-git-credential`.
 * `gh auth git-credential` serves only the active account: since gh 2.105 it reads `ActiveTokenWithRefresh` and hands back nothing when the request names another account. So the helper is the wrapper `common/bin/gh-git-credential`, stowed to `~/bin`: it asks `gh auth git-credential` first and, if that returns nothing, runs `gh auth token --user` for the account git asked for (and maps `gist.github.com` to `github.com`). `credential."https://github.com".username` selects that account: `suhlig` by default, overridden by the org files.
 * Identity (name, e-mail, signing) and gh account follow the checkout location: `includeIf "gitdir:~/git/github.com/<org>/"` pulls in `common/.gitconfig.d/orgs/*.conf` (`nerab.conf`, `aishe.conf` for `nowak-reisen` and `speisehof`). There is no matching on remote URLs. Clones and worktrees therefore have to live below `~/git/<host>/<org>/`. The `includeIf` blocks come after `~/.gitconfig.local` on purpose, because git lets the later value win and an organisation's identity must beat a machine-wide default.
@@ -28,11 +28,7 @@ GitHub is reached over https only, and `gh` is the only source of credentials. D
 
 The tokens of Aishe (`aidrechs`) and nerab (`nerab`) never exist on the work machine. They are created on a personal machine with `gh auth login -h github.com -p https -w`, once per account, which adds them next to `suhlig`. This repo only ships the configuration; the tests only look at that.
 
-`~/.gitconfig` includes the untracked `~/.gitconfig.local` (machine-local defaults, e.g. a work identity). Create `~/.gitconfig.d` and `~/.gitconfig.d/orgs` as real directories before stowing, because the `dotfiles-ibm` overlay puts files into them too and Stow would otherwise fold them into a symlink to one checkout:
-
-```
-mkdir -p ~/.gitconfig.d/orgs
-```
+`~/.gitconfig` is a machine-local untracked file (created by `bootstrap.zsh`) that includes `~/.gitconfig.d/00-default.conf` and allows machine-specific or enterprise tools (like CISO Vault Radar) to add global hooks without dirtying the dotfiles repository. `00-default.conf` includes `~/.gitconfig.local` (machine-local defaults, e.g. a work identity). `bootstrap.zsh` ensures `~/.gitconfig.d/orgs` exists as a real directory before stowing, so Stow does not fold it into a single symlink.
 
 Do not place these files under `~/git/github.com/<org>/`: Stow would then own a directory that is also used for checkouts.
 

@@ -8,7 +8,9 @@ main() {
   check-suggestions
   upsert-antidote
   remove-defaults
+  ensure-directories
   stow-dotfiles
+  ensure-gitconfig
 }
 
 update-repo() {
@@ -82,10 +84,41 @@ remove-defaults() {
   done
 }
 
+ensure-directories() {
+  local dirs=(
+    ~/.ssh
+    ~/.gitconfig.d/orgs
+    ~/.config
+    ~/.zsh_profile.d
+    ~/bin
+  )
+
+  for d in $dirs; do
+    [[ -d $d ]] || mkdir -p $d
+  done
+}
+
 stow-dotfiles() {
   local platform
   platform=$(detect-platform) || exit 1
   stow --target="$HOME" --ignore .DS_Store common $platform
+}
+
+ensure-gitconfig() {
+  local gitconfig="$HOME/.gitconfig"
+  local include_line="  path = ~/.gitconfig.d/00-default.conf"
+
+  if [[ -L $gitconfig ]]; then
+    rm "$gitconfig"
+  fi
+
+  if [[ ! -e $gitconfig ]]; then
+    printf '[include]\n%s\n' "$include_line" > "$gitconfig"
+  elif ! grep -qF "00-default.conf" "$gitconfig"; then
+    local content
+    content=$(<"$gitconfig")
+    printf '[include]\n%s\n\n%s\n' "$include_line" "$content" > "$gitconfig"
+  fi
 }
 
 detect-platform() {

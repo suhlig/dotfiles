@@ -43,7 +43,7 @@ gh auth login -h github.com -p https -w
 gh auth status
 ```
 
-The account is chosen by where the checkout lives (`~/git/<host>/<org>/<repo>`): `~/.gitconfig` includes `common/.gitconfig.d/orgs/*.conf` for `~/git/github.com/nerab/`, `nowak-reisen/` and `speisehof/`, which set name, e-mail and `credential.https://github.com.username`. Everything else uses `suhlig`.
+The account is chosen by where the checkout lives (`~/git/<host>/<org>/<repo>`): `~/.gitconfig` includes `~/.gitconfig.d/00-default.conf`, which includes `common/.gitconfig.d/orgs/*.conf` for `~/git/github.com/nerab/`, `nowak-reisen/` and `speisehof/`, which set name, e-mail and `credential.https://github.com.username`. Everything else uses `suhlig`.
 
 git gets its credentials from `~/bin/gh-git-credential` (`common/bin/gh-git-credential`). Calling `gh auth git-credential` directly is not enough: since gh 2.105 it serves only the active account and hands back nothing when git asks for another one. The wrapper asks it first and then falls back to `gh auth token --user` for the account named in `credential.https://github.com.username`, so no account has to be switched.
 

@@ -37,6 +37,9 @@ expect "no ssh block for github.com" "" "$(ssh_g github.com identityfile | grep 
 
 echo "== git"
 
+check "~/.gitconfig is a real file" test -f "$HOME/.gitconfig" -a ! -L "$HOME/.gitconfig"
+check "~/.gitconfig.d/00-default.conf is stowed" test -e "$HOME/.gitconfig.d/00-default.conf"
+
 cd "$TEST_TMP" || exit 1
 
 repo "$TEST_TMP/r-default" https://github.com/suhlig/example.git
