@@ -1,5 +1,5 @@
 #!/bin/bash
 
-if type apron-bus &> /dev/null && [ ! -L $(which fly) ]; then
-  ln -s $(which apron-bus) ~/bin/fly
+if type apron-bus &> /dev/null && [ ! -e ~/bin/fly ]; then
+  ln -s "$(command -v apron-bus)" ~/bin/fly
 fi
