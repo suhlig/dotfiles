@@ -696,6 +696,12 @@
             },
             {
               "pattern": "^echo\\s+===(\\s|$)"
+            },
+            {
+              "pattern": "^hcloud\\s+server-type(\\s|$)"
+            },
+            {
+              "pattern": "^hcloud\\s+image(\\s|$)"
             }
           ],
           "always_confirm": [
