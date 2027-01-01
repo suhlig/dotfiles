@@ -120,7 +120,7 @@ matches:
     replace: Code Engine
   - trigger: ce#
     replace: code-engine
-  - trigger: tf#
+  - trigger: Tf#
     replace: Terraform
   - trigger: skip#
     replace: |
@@ -130,3 +130,6 @@ matches:
   - trigger: handoff#
     replace: |
       Create a new wtg workspace with the required repos and place a HANDOVER.MD in the root of that workspace. I'll take it from there with a new agent.
+  - trigger: land#
+    replace: |
+      Land this wtg workspace using merge strategy and delete.
