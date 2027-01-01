@@ -9,6 +9,15 @@
 {
   "proxy": "",
   "context_servers": {
+    "remctl": {
+      "enabled": true,
+      "command": "/Library/RemCTL/Python/b6128c71d0fd7b493f415bc6a355f24ec2a5a6207d016479ec1eebf73ede8aad/bin/python3.13",
+      "args": [
+        "/Users/suhlig/Library/Application Support/RemCTL/Client/remctl",
+        "mcp",
+        "serve"
+      ]
+    },
     "home-assistant": {
       "enabled": true,
       "url": "https://ha.tailnet-204f.ts.net/api/webhook/mcp_ce1752419343d3ac08db5618c6527663"
